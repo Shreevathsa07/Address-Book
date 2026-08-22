@@ -1,250 +1,287 @@
-# 🧮 Arbitrary Precision Calculator
+# 📒 Address Book
 
-A C-based Arbitrary Precision Calculator that performs arithmetic operations on very large integers using doubly linked lists.
+A menu-driven C-based Address Book application for creating, searching, editing, deleting, listing and storing contact information using file handling.
 
 ## 📌 Overview
 
-The Arbitrary Precision Calculator (APC) is designed to perform arithmetic operations on integers that may exceed the range supported by standard C integer data types.
+The Address Book project is a contact management application developed in C.
 
-The project represents each digit of a number as a node in a doubly linked list. Arithmetic operations are performed digit-by-digit using linked-list operations.
+It allows users to maintain contact information including:
+
+- Name
+- Phone number
+- Email address
+
+The application stores contacts in memory during execution and provides file handling functionality to save contacts to `contacts.txt` and load them when the application starts.
 
 ## ✨ Features
 
-- Addition of large integers
-- Subtraction of large integers
-- Multiplication of large integers
-- Division of large integers
-- Positive and negative number support
+- Create contacts
+- Search contacts
+- Edit contacts
+- Delete contacts
+- List all contacts
+- Save contacts to a file
+- Load contacts from a file
+- Name validation
+- Phone number validation
+- Email validation
+- Duplicate phone number prevention
+- Duplicate email prevention
+- Multiple-space normalization in names
 - Input validation
-- Number comparison
-- Leading-zero removal
-- Division-by-zero handling
-- Zero-result handling
-- Doubly linked list implementation
-- Command-line interface
-- Makefile-based compilation
+- Persistent contact storage
 
 ## 🛠️ Technologies Used
 
 - C Programming
-- Doubly Linked Lists
-- Dynamic Memory Allocation
-- Pointers
-- Command-Line Arguments
-- GCC
-- Makefile
+- Structures
+- Arrays
+- Functions
+- String Handling
+- File Handling
+- Input Validation
+- Standard C Library
 
-## ➕ Supported Operations
+## 📋 Contact Information
 
-| Operator | Operation |
-|----------|-----------|
-| `+` | Addition |
-| `-` | Subtraction |
-| `x` / `X` | Multiplication |
-| `/` | Division |
+Each contact contains:
 
-## ▶️ How to Run
-
-The program accepts three command-line arguments:
-
-```bash
-./apc.exe <number1> <operator> <number2>
+```text
+Name
+Phone Number
+Email
 ```
 
-### Examples
+The Address Book can store up to:
 
-#### Addition
-
-```bash
-./apc.exe 12345678901234567890 + 98765432109876543210
+```text
+100 contacts
 ```
 
-#### Subtraction
+## 📋 Application Menu
 
-```bash
-./apc.exe 99999999999999999999 - 123456789
+The application provides the following menu:
+
+```text
+=========================================
+         ADDRESS BOOK MENU
+=========================================
+1. Create Contact
+2. Search Contact
+3. Edit Contact
+4. Delete Contact
+5. List Contacts
+6. Save Contacts and Exit
+=========================================
 ```
 
-#### Multiplication
+## ➕ Create Contact
 
-```bash
-./apc.exe 12345678901234567890 x 987654321
+The user can create a new contact by entering:
+
+```text
+Name
+Phone Number
+Email
 ```
 
-#### Division
+The information is validated before the contact is added to the Address Book.
 
-```bash
-./apc.exe 1000000000000000000 / 10
+## 🔎 Search Contact
+
+Contacts can be searched using:
+
+1. Name
+2. Phone Number
+3. Email
+
+If multiple contacts have the same name, the application displays the matching contacts and allows the user to select the required contact.
+
+## ✏️ Edit Contact
+
+An existing contact can be edited by searching for it and selecting one of the following:
+
+```text
+1. Name
+2. Phone Number
+3. Email
 ```
 
-### Negative Numbers
+The new information is validated before updating the contact.
 
-Negative numbers are also supported:
+## 🗑️ Delete Contact
 
-```bash
-./apc.exe -500 + 200
+A contact can be deleted after searching for it.
+
+The application asks for confirmation:
+
+```text
+Are you sure you want to delete? (Y/N)
 ```
 
-```bash
-./apc.exe -500 x 20
+If confirmed, the contact is removed and the remaining contacts are shifted accordingly.
+
+## 📋 List Contacts
+
+All stored contacts can be displayed in a formatted table:
+
+```text
+S.No    Name                     Phone           Email
 ```
 
-## 🧠 Implementation
+## 🔐 Input Validation
 
-Each digit of an input number is stored in a node of a doubly linked list.
+### Name Validation
+
+The name:
+
+- Accepts alphabets
+- Accepts spaces
+- Requires at least one alphabetic character
+- Rejects numbers
+- Rejects special characters
+
+Multiple consecutive spaces or tabs are normalized.
 
 For example:
 
 ```text
-12345
-
-1 <-> 2 <-> 3 <-> 4 <-> 5
+Shree    Vathsa
 ```
 
-The list contains both `prev` and `next` pointers, allowing the program to traverse the number from either direction.
-
-### Addition
-
-Addition starts from the least significant digits and processes each digit while maintaining a carry.
+can be normalized to:
 
 ```text
-Digit + Digit + Carry
-        ↓
-    Result Digit
-        ↓
-      Carry
+Shree Vathsa
 ```
 
-### Subtraction
+### Phone Number Validation
 
-Subtraction is performed from the least significant digit while handling borrow operations.
+The phone number:
 
-The numbers are compared before subtraction so that the correct magnitude and sign can be determined.
+- Must contain exactly 10 digits
+- Must contain only numeric characters
+- Must start with a digit from `6` to `9`
+- Must be unique
 
-### Multiplication
+### Email Validation
 
-Multiplication is performed digit-by-digit.
+The email validation checks:
 
-Partial multiplication results are generated and shifted according to the position of the digit. The intermediate results are then added together.
+- Exactly one `@`
+- At least one `.`
+- No spaces
+- Lowercase alphabetic characters
+- Valid position of `@`
+- Valid position of `.`
+- `@` and `.` cannot be placed incorrectly
 
-### Division
+Duplicate email addresses are also prevented.
 
-Division is implemented using repeated subtraction.
+## 💾 File Handling
 
-The quotient is incremented while the remaining value is greater than or equal to the divisor.
-
-## 🔢 Number Handling
-
-The calculator supports:
-
-- Numbers without a sign
-- Explicit positive numbers using `+`
-- Negative numbers using `-`
-- Numbers containing leading zeros
-
-Leading zeros are removed before performing the arithmetic operation.
-
-For example:
+The application uses:
 
 ```text
-0000123
+contacts.txt
 ```
 
-is treated as:
+for persistent storage.
+
+### Saving Contacts
+
+Contacts are stored in comma-separated format:
 
 ```text
-123
+Name,Phone,Email
 ```
 
-## ⚠️ Input Validation
+Example:
 
-The program validates:
+```text
+Shree Vathsa,9876543210,shreevathsa@gmail.com
+```
 
-- Number of command-line arguments
-- Valid numeric input
-- Valid sign
-- Valid arithmetic operator
-- Empty numbers
-- Division by zero
+### Loading Contacts
 
-Invalid input produces an appropriate error message.
+When the application starts, existing contacts are loaded from `contacts.txt`.
+
+This allows contacts to remain available between program executions.
 
 ## 📁 Project Structure
 
 ```text
-Arbitrary-Precision-Calculator/
+Address-Book/
 │
-├── APC.c
-├── APC.h
-├── addition.c
-├── subtraction.c
-├── multiplication.c
-├── division.c
-├── list.c
-├── validate.c
-└── makefile
+├── main.c
+├── contact.c
+├── contact.h
+├── file.c
+├── file.h
+└── contacts.txt
 ```
 
 ### File Description
 
 | File | Purpose |
 |------|---------|
-| `APC.c` | Main program and operation selection |
-| `APC.h` | Structures, function declarations and status definitions |
-| `addition.c` | Addition implementation |
-| `subtraction.c` | Subtraction implementation |
-| `multiplication.c` | Multiplication implementation |
-| `division.c` | Division implementation |
-| `list.c` | Linked-list creation, insertion, comparison and display |
-| `validate.c` | Command-line input validation |
-| `makefile` | Build and clean commands |
+| `main.c` | Displays the menu and controls program flow |
+| `contact.c` | Contact creation, searching, editing, deletion and validation |
+| `contact.h` | Contact and AddressBook structures and function declarations |
+| `file.c` | Saving and loading contacts |
+| `file.h` | File handling function declarations |
+| `contacts.txt` | Persistent contact data |
 
-## 🔨 Compilation
+## 🧠 Data Structures
 
-The project includes a Makefile.
+The project uses structures to represent contacts.
 
-Build the project using:
-
-```bash
-make
+```c
+typedef struct
+{
+    char name[50];
+    char phone[20];
+    char email[50];
+} Contact;
 ```
 
-This compiles the source files and creates:
+The Address Book stores multiple contacts in an array.
 
-```text
-apc.exe
-```
-
-To remove generated object files and the executable:
-
-```bash
-make clean
+```c
+typedef struct
+{
+    Contact contacts[100];
+    int contactCount;
+} AddressBook;
 ```
 
 ## 🎯 Learning Outcomes
 
 This project provided practical experience with:
 
-- Doubly linked lists
-- Dynamic memory allocation
-- Pointer manipulation
-- Command-line arguments
-- Arithmetic algorithms
-- Modular programming in C
+- Structures in C
+- Arrays of structures
+- String manipulation
+- File handling
+- Searching
+- Editing records
+- Deleting records
 - Input validation
-- Makefile usage
-- Handling large numbers without standard integer data types
+- Modular programming
+- Persistent data storage
 
 ## 🚀 Future Scope
 
 Possible improvements include:
 
-- Optimizing the division algorithm
-- Improving memory management
-- Adding more arithmetic operations
-- Improving execution efficiency
-- Adding automated test cases
-- Providing a more user-friendly interface
+- Alphabetical sorting of contacts
+- More advanced search options
+- Additional contact fields
+- Improved email validation
+- Contact import/export
+- Backup and restore functionality
+- Graphical user interface
 
 ## 👤 Author
 
